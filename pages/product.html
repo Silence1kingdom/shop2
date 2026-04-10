@@ -11,8 +11,18 @@
       href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <link rel="stylesheet" href="../assets/css/main.css" />
     <script src="../assets/js/app.js" defer></script>
+    <style>
+        [dir="rtl"] .fa, [dir="rtl"] .fas, [dir="rtl"] .far, [dir="rtl"] .fab {
+            font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands" !important;
+            font-style: normal !important;
+            font-weight: 900 !important;
+            display: inline-block !important;
+            transform: none !important;
+        }
+    </style>
   </head>
   <body data-product-page>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -47,16 +57,16 @@
 
         <div class="header-actions">
           <button class="icon-btn" type="button" aria-label="Toggle theme" data-theme-toggle>
-            <span data-theme-icon aria-hidden="true">🌙</span>
+            <span data-theme-icon aria-hidden="true"><i class="fas fa-moon"></i></span>
           </button>
           <button class="icon-btn" type="button" aria-label="Switch text direction" data-dir-toggle>
             <span aria-hidden="true">RTL</span>
           </button>
           <button class="icon-btn" type="button" aria-label="Switch language" data-lang-toggle>
-            <span data-lang-icon>🇬🇧 EN</span>
+            <i class="fas fa-globe"></i>
           </button>
           <a class="icon-btn icon-btn--cart" href="./cart.html" aria-label="Open cart">
-            <span aria-hidden="true">🛒</span>
+            <span aria-hidden="true"><i class="fas fa-shopping-bag"></i></span>
             <span class="cart-counter" data-cart-count>0</span>
           </a>
         </div>

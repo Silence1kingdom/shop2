@@ -17,6 +17,45 @@
     <!-- CSS -->
     <link rel="stylesheet" href="../assets/css/main.css">
     <link rel="stylesheet" href="../assets/css/product-detail.css">
+    
+    <!-- RTL Fixes for Icons -->
+    <style>
+        /* Ensure Font Awesome works in RTL */
+        [dir="rtl"] .fa, [dir="rtl"] .fas, [dir="rtl"] .far, 
+        [dir="rtl"] .fab, [dir="rtl"] .fa-solid, [dir="rtl"] .fa-regular,
+        [dir="rtl"] .fa-brands, [dir="rtl"] .fa-shopping-bag,
+        [dir="rtl"] .fa-heart, [dir="rtl"] .fa-star, [dir="rtl"] .fa-check,
+        [dir="rtl"] .fa-minus, [dir="rtl"] .fa-plus, [dir="rtl"] .fa-bolt,
+        [dir="rtl"] .fa-shield-alt, [dir="rtl"] .fa-truck, [dir="rtl"] .fa-undo,
+        [dir="rtl"] .fa-arrow-right, [dir="rtl"] .fa-globe, [dir="rtl"] .fa-moon,
+        [dir="rtl"] .fa-sun, [dir="rtl"] .fa-check-circle, [dir="rtl"] .fa-box-open,
+        [dir="rtl"] .fa-shield-halved, [dir="rtl"] .fa-truck-fast, [dir="rtl"] .fa-lock {
+            font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands" !important;
+            font-style: normal !important;
+            font-weight: 900 !important;
+            display: inline-block !important;
+            transform: none !important;
+            -webkit-font-smoothing: antialiased !important;
+            -moz-osx-font-smoothing: grayscale !important;
+        }
+        
+        /* Header cart icon fix for RTL */
+        [dir="rtl"] .icon-btn--cart i,
+        [dir="rtl"] .icon-btn--cart svg {
+            transform: none !important;
+        }
+        
+        /* Ensure header actions stay in place */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+        
+        [dir="rtl"] .header-actions {
+            flex-direction: row-reverse;
+        }
+    </style>
 </head>
 <body data-product-detail-page>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -45,10 +84,10 @@
             
             <div class="header-actions">
                 <button class="icon-btn" type="button" aria-label="Toggle theme" data-theme-toggle>
-                    <span data-theme-icon aria-hidden="true">🌙</span>
+                    <span data-theme-icon aria-hidden="true"><i class="fas fa-moon"></i></span>
                 </button>
                 <button class="icon-btn" type="button" aria-label="Switch language" data-lang-toggle>
-                    <span data-lang-icon>🇬🇧 EN</span>
+                    <span data-lang-icon><i class="fas fa-globe"></i></span>
                 </button>
                 <a class="icon-btn icon-btn--cart" href="./cart.html" aria-label="Open cart">
                     <span aria-hidden="true"><i class="fas fa-shopping-bag"></i></span>
@@ -64,7 +103,7 @@
             <div class="container">
                 <nav class="breadcrumb" aria-label="Breadcrumb">
                     <ol>
-                        <li><a href="./index.html" data-i18n="nav.home">Home</a></li>
+                        <li><a href="../index.html" data-i18n="nav.home">Home</a></li>
                         <li><a href="./shop.html" data-i18n="nav.shop">Shop</a></li>
                         <li><a href="./shop.html" id="breadcrumb-category">Category</a></li>
                         <li class="current" id="breadcrumb-product">Product</li>

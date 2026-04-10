@@ -539,30 +539,29 @@
     }, 2200);
   };
 
-  // ==========================================
-  // THEME SYSTEM
-  // ==========================================
-  const initTheme = () => {
-    const preferredDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const storedTheme = getStored(STORAGE_KEYS.theme);
-    const initialTheme = storedTheme || (preferredDark ? "dark" : "light");
-    root.setAttribute("data-theme", initialTheme);
+// THEME SYSTEM - FIXED WITH FONT AWESOME
+const initTheme = () => {
+  const preferredDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const storedTheme = getStored(STORAGE_KEYS.theme);
+  const initialTheme = storedTheme || (preferredDark ? "dark" : "light");
+  root.setAttribute("data-theme", initialTheme);
 
-    const icon = document.querySelector("[data-theme-icon]");
-    if (icon) icon.textContent = initialTheme === "dark" ? "☀️" : "🌙";
+  const icon = document.querySelector("[data-theme-icon]");
+  // Use Font Awesome icons instead of emoji
+  if (icon) icon.innerHTML = initialTheme === "dark" ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
 
-    const btn = document.querySelector("[data-theme-toggle]");
-    if (btn) {
-      btn.addEventListener("click", () => {
-        const current = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
-        const next = current === "dark" ? "light" : "dark";
-        root.setAttribute("data-theme", next);
-        if (icon) icon.textContent = next === "dark" ? "☀️" : "🌙";
-        setStored(STORAGE_KEYS.theme, next);
-      });
-    }
-  };
-
+  const btn = document.querySelector("[data-theme-toggle]");
+  if (btn) {
+    btn.addEventListener("click", () => {
+      const current = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      const next = current === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      // Update Font Awesome icon
+      if (icon) icon.innerHTML = next === "dark" ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+      setStored(STORAGE_KEYS.theme, next);
+    });
+  }
+};
   // ==========================================
   // LANGUAGE SYSTEM
   // ==========================================
@@ -594,29 +593,25 @@
       }
     });
   };
+// LANGUAGE SYSTEM - FIXED VERSION
+const initLanguage = () => {
+  const storedLang = getStored(STORAGE_KEYS.lang, "en");
+  applyLanguage(storedLang);
 
-  const initLanguage = () => {
-    const storedLang = getStored(STORAGE_KEYS.lang, "en");
-    applyLanguage(storedLang);
-
-    const btn = document.querySelector("[data-lang-toggle]");
-    const langIcon = document.querySelector("[data-lang-icon]");
-    
-    if (btn) {
-      btn.addEventListener("click", () => {
-        const newLang = currentLang === "en" ? "ar" : "en";
-        applyLanguage(newLang);
-        setStored(STORAGE_KEYS.lang, newLang);
-        if (langIcon) langIcon.textContent = newLang === "ar" ? "🇸🇦 عربي" : "🇬🇧 EN";
-        showToast(t("toast.lang"));
-        initShopPage();
-        initProductDetailPage();
-        renderCartPage();
-      });
-      
-      if (langIcon) langIcon.textContent = storedLang === "ar" ? "🇸🇦 عربي" : "🇬🇧 EN";
-    }
-  };
+  const btn = document.querySelector("[data-lang-toggle]");
+  
+  if (btn) {
+    btn.addEventListener("click", () => {
+      const newLang = currentLang === "en" ? "ar" : "en";
+      applyLanguage(newLang);
+      setStored(STORAGE_KEYS.lang, newLang);
+      showToast(t("toast.lang"));
+      initShopPage();
+      initProductDetailPage();
+      renderCartPage();
+    });
+  }
+};
 
   // ==========================================
   // NAVIGATION
@@ -675,7 +670,8 @@
     container.innerHTML = featured.map(product => `
       <article class="card product-card">
         <div class="product-card__media">
-          <a href="./product-detail.html?id=${product.id}">
+          <a href="..
+          /pages/product-detail.html?id=${product.id}">
             <img src="${product.image}" alt="${product.title}" loading="lazy" onerror="this.src='https://via.placeholder.com/400x300?text=No+Image'">
           </a>
           <div class="product-card__overlay">
@@ -690,11 +686,11 @@
             <span class="product-card__rating">⭐ ${product.rating}</span>
           </div>
           <h3 class="product-card__title">
-            <a href="./product-detail.html?id=${product.id}">${product.title}</a>
+            <a href="../pages/product-detail.html?id=${product.id}">${product.title}</a>
           </h3>
           <div class="product-card__footer">
             <span class="product-card__price">$${product.price}</span>
-            <a href="./product-detail.html?id=${product.id}" class="link">View</a>
+            <a href="../pages/product-detail.html?id=${product.id}" class="link">View</a>
           </div>
         </div>
       </article>
@@ -753,13 +749,13 @@
         grid.innerHTML = filtered.map(product => `
           <article class="card product-card">
             <div class="product-card__media">
-              <a href="./product-detail.html?id=${product.id}">
+              <a href="../pages/product-detail.html?id=${product.id}">
                 <img src="${product.image}" alt="${product.title}" loading="lazy" onerror="this.src='https://via.placeholder.com/400x300?text=No+Image'">
               </a>
             </div>
             <div class="product-card__body">
               <h3 class="product-card__title">
-                <a href="./product-detail.html?id=${product.id}">${product.title}</a>
+                <a href="../pages/product-detail.html?id=${product.id}">${product.title}</a>
               </h3>
               <p class="product-card__meta">${product.category} · ⭐ ${product.rating}</p>
               <div class="product-card__footer">
@@ -1062,13 +1058,13 @@ if (reviewsList) {
         relatedGrid.innerHTML = related.map(p => `
           <article class="card product-card">
             <div class="product-card__media">
-              <a href="./product-detail.html?id=${p.id}">
+              <a href="../pages/product-detail.html?id=${p.id}">
                 <img src="${p.image}" alt="${p.title}" loading="lazy" onerror="this.src='https://via.placeholder.com/400x300?text=No+Image'">
               </a>
             </div>
             <div class="product-card__body">
               <h3 class="product-card__title">
-                <a href="./product-detail.html?id=${p.id}">${p.title}</a>
+                <a href="../pages/product-detail.html?id=${p.id}">${p.title}</a>
               </h3>
               <div class="product-card__footer">
                 <strong>$${p.price}</strong>

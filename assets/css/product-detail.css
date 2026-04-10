@@ -1,16 +1,5 @@
 /* ============================================
    PRODUCT DETAIL PAGE - SPECIFIC STYLES
-   ============================================
-   - Breadcrumb
-   - Product Gallery with Zoom
-   - Product Info Layout
-   - Color & Size Selectors
-   - Quantity Selector
-   - Trust Badges
-   - Tabs System
-   - Reviews Section
-   - Shipping Info
-   - Sticky Add to Cart (Mobile)
    ============================================ */
 
 /* ---------- Breadcrumb ---------- */
@@ -29,6 +18,13 @@
   font-size: var(--text-sm);
   flex-wrap: wrap;
   color: var(--color-text-secondary);
+  margin: 0;
+  padding: 0;
+}
+
+.breadcrumb li {
+  display: flex;
+  align-items: center;
 }
 
 .breadcrumb li:not(:last-child)::after {
@@ -87,6 +83,13 @@
   top: calc(var(--header-height) + var(--space-6));
 }
 
+@media (max-width: 1023px) {
+  .product-gallery {
+    position: relative;
+    top: 0;
+  }
+}
+
 .gallery-main {
   position: relative;
   background: var(--color-surface);
@@ -94,6 +97,12 @@
   overflow: hidden;
   border: 1px solid var(--color-border);
   aspect-ratio: 1;
+}
+
+@media (max-width: 640px) {
+  .gallery-main {
+    aspect-ratio: 4/3;
+  }
 }
 
 .image-zoom-container {
@@ -202,6 +211,7 @@
   padding-bottom: var(--space-2);
   scrollbar-width: thin;
   scrollbar-color: var(--color-border) transparent;
+  -webkit-overflow-scrolling: touch;
 }
 
 .gallery-thumbs::-webkit-scrollbar {
@@ -224,6 +234,15 @@
   transition: all var(--duration-fast);
   background: var(--color-surface);
   opacity: 0.7;
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .thumb-item {
+    min-width: 80px;
+    width: 80px;
+    height: 80px;
+  }
 }
 
 .thumb-item:hover {
@@ -297,10 +316,14 @@
 }
 
 .rating-stars {
-  display: flex;
+  display: inline-flex;
   gap: 2px;
   color: var(--color-warning);
   font-size: var(--text-sm);
+}
+
+[dir="rtl"] .rating-stars {
+  flex-direction: row-reverse;
 }
 
 .rating-score {
@@ -379,10 +402,15 @@
   margin-bottom: var(--space-6);
 }
 
+.variant-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
 .variant-group label {
   display: block;
   font-weight: 700;
-  margin-bottom: var(--space-3);
   font-size: var(--text-base);
   color: var(--color-text);
 }
@@ -403,6 +431,8 @@
   position: relative;
   transition: all var(--duration-fast);
   box-shadow: var(--shadow-sm);
+  padding: 0;
+  overflow: hidden;
 }
 
 .color-btn:hover {
@@ -520,12 +550,14 @@
   font-size: var(--text-lg);
   background: transparent;
   color: var(--color-text);
- 
+  -moz-appearance: textfield;
+  appearance: textfield;
 }
 
 .quantity-selector input::-webkit-outer-spin-button,
 .quantity-selector input::-webkit-inner-spin-button {
   -webkit-appearance: none;
+  appearance: none;
   margin: 0;
 }
 
@@ -553,12 +585,25 @@
   flex-wrap: wrap;
 }
 
+@media (max-width: 640px) {
+  .action-buttons {
+    flex-direction: column;
+  }
+}
+
 .btn--add-cart {
   flex: 1;
   min-width: 200px;
   background: var(--color-primary);
   color: white;
   gap: var(--space-3);
+}
+
+@media (max-width: 640px) {
+  .btn--add-cart {
+    width: 100%;
+    min-width: auto;
+  }
 }
 
 .btn--add-cart i {
@@ -571,6 +616,13 @@
   background: var(--color-secondary);
   color: white;
   gap: var(--space-3);
+}
+
+@media (max-width: 640px) {
+  .btn--buy-now {
+    width: 100%;
+    min-width: auto;
+  }
 }
 
 .btn--buy-now i {
@@ -588,6 +640,8 @@
   cursor: pointer;
   transition: all var(--duration-fast);
   flex-shrink: 0;
+  display: grid;
+  place-items: center;
 }
 
 .btn--wishlist:hover {
@@ -616,6 +670,12 @@
   border: 1px solid var(--color-border);
   margin-bottom: var(--space-6);
   flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .trust-badges {
+    justify-content: center;
+  }
 }
 
 .trust-item {
@@ -678,6 +738,14 @@
   position: relative;
   transition: all var(--duration-fast);
   font-size: var(--text-base);
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .tab-btn {
+    padding: var(--space-4) var(--space-5);
+    font-size: var(--text-sm);
+  }
 }
 
 .tab-btn:hover {
@@ -712,11 +780,6 @@
 @media (max-width: 768px) {
   .tabs-content {
     padding: var(--space-5);
-  }
-  
-  .tab-btn {
-    padding: var(--space-4) var(--space-5);
-    font-size: var(--text-sm);
   }
 }
 
@@ -767,6 +830,8 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  margin: 0;
+  padding: 0;
 }
 
 .feature-list li {
@@ -780,6 +845,7 @@
 .feature-list i {
   color: var(--color-success);
   font-size: var(--text-sm);
+  flex-shrink: 0;
 }
 
 .description-image {
@@ -796,12 +862,6 @@
 }
 
 /* Specs Table */
-.specs-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-/* تكملة من جدول المواصفات */
-
 .specs-table {
   width: 100%;
   border-collapse: collapse;
@@ -872,6 +932,12 @@
   color: var(--color-warning);
   font-size: var(--text-lg);
   margin-bottom: var(--space-2);
+  display: inline-flex;
+  gap: 4px;
+}
+
+[dir="rtl"] .rating-big .stars {
+  flex-direction: row-reverse;
 }
 
 .rating-big .based-on {
@@ -896,11 +962,13 @@
 .bar-item span:first-child {
   width: 20px;
   font-weight: 700;
+  flex-shrink: 0;
 }
 
 .bar-item i {
   color: var(--color-warning);
   font-size: var(--text-xs);
+  flex-shrink: 0;
 }
 
 .bar-item .progress {
@@ -954,8 +1022,15 @@
 }
 
 .review-rating {
-  color: var(--color-warning);
+  display: flex;
+  gap: 4px;
   margin-bottom: var(--space-3);
+  color: var(--color-warning);
+}
+
+[dir="rtl"] .review-rating {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
 }
 
 .review-text {
@@ -1116,32 +1191,54 @@
   .btn--add-cart,
   .btn--buy-now {
     width: 100%;
+    min-width: auto;
   }
   
   .trust-badges {
     justify-content: center;
   }
+  
+  .product-title {
+    font-size: var(--text-2xl);
+  }
+  
+  .current-price {
+    font-size: var(--text-3xl);
+  }
+  
+  .old-price {
+    font-size: var(--text-xl);
+  }
 }
-/* Fix star icons for RTL */
-.review-rating {
-  display: flex;
-  gap: 4px;
-  flex-direction: row;
-  margin-bottom: var(--space-3);
+
+/* ---------- RTL Fixes ---------- */
+[dir="rtl"] .rating-stars,
+[dir="rtl"] .rating-big .stars,
+[dir="rtl"] .review-rating {
+  flex-direction: row-reverse;
 }
 
 [dir="rtl"] .review-rating {
-  flex-direction: row-reverse;
   justify-content: flex-end;
 }
 
-.rating-stars {
-  display: inline-flex;
-  gap: 2px;
-  color: var(--color-warning);
-  font-size: var(--text-sm);
+[dir="rtl"] .specs-table th,
+[dir="rtl"] .specs-table td {
+  text-align: right;
 }
 
-[dir="rtl"] .rating-stars {
-  flex-direction: row-reverse;
+[dir="rtl"] .zoom-result {
+  left: auto;
+  right: calc(100% + var(--space-4));
+}
+
+[dir="rtl"] .gallery-badge {
+  left: auto;
+  right: var(--space-4);
+}
+
+[dir="rtl"] .breadcrumb li:not(:last-child)::after {
+  content: '\\';
+  margin-left: 0;
+  margin-right: var(--space-2);
 }

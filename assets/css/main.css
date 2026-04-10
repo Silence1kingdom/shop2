@@ -2597,3 +2597,62 @@ select.input {
 .secure-badge i {
   font-size: var(--text-lg);
 }
+/* ============================================
+   FONT AWESOME RTL FIXES - GLOBAL
+   ============================================ */
+
+/* Ensure Font Awesome works in RTL mode */
+[dir="rtl"] .fa,
+[dir="rtl"] .fas,
+[dir="rtl"] .far,
+[dir="rtl"] .fab,
+[dir="rtl"] .fa-solid,
+[dir="rtl"] .fa-regular,
+[dir="rtl"] .fa-brands {
+    font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands" !important;
+    font-style: normal !important;
+    font-weight: 900 !important;
+    display: inline-block !important;
+    transform: none !important;
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+}
+
+/* Prevent icon mirroring/flipping in RTL */
+[dir="rtl"] .fa,
+[dir="rtl"] .fas,
+[dir="rtl"] .far,
+[dir="rtl"] .fab {
+    transform: none !important;
+}
+
+/* Header actions consistency */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+[dir="rtl"] .header-actions {
+    flex-direction: row-reverse;
+}
+
+/* Icon button consistency */
+.icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+}
+
+.icon-btn i {
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+/* Cart counter positioning fix for RTL */
+[dir="rtl"] .cart-counter {
+    right: auto;
+    left: -6px;
+}
